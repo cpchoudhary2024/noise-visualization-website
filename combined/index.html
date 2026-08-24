@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where They Meet — Noise + Air, Together</title>
+  <meta name="description" content="Traffic noise and air pollution share a source, a path, and a target. An immersive look at how two invisible exposures converge on the human body." />
+  <meta name="theme-color" content="#0B0A12" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='6' fill='%239B6BFF'/&gt;&lt;/svg&gt;" />
+  <meta property="og:title" content="Where They Meet — Noise + Air, Together" />
+  <meta property="og:description" content="Same street, same body, doubled harm. The convergence of noise and air pollution." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#source">Skip to main content</a>
+  <a class="backlink" href="../index.html">← All projects</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <nav class="chapter-nav" aria-label="Chapters">
+    <ul id="chapterNav">
+      <li><a href="#source" data-target="source"><span></span><em>One Source</em></a></li>
+      <li><a href="#shape" data-target="shape"><span></span><em>The Shape of a Day</em></a></li>
+      <li><a href="#convergence" data-target="convergence"><span></span><em>The Convergence</em></a></li>
+      <li><a href="#evidence" data-target="evidence"><span></span><em>The Evidence</em></a></li>
+      <li><a href="#night" data-target="night"><span></span><em>The Night</em></a></li>
+      <li><a href="#recovery" data-target="recovery"><span></span><em>The Recovery Window</em></a></li>
+      <li><a href="#justice" data-target="justice"><span></span><em>Double Burden</em></a></li>
+      <li><a href="#ground" data-target="ground"><span></span><em>On the Ground</em></a></li>
+      <li><a href="#street" data-target="street"><span></span><em>Design the Street</em></a></li>
+      <li><a href="#forward" data-target="forward"><span></span><em>The Path Forward</em></a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <canvas class="hero__canvas" data-viz="hero" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow">Noise + air pollution · together</p>
+      <h1 class="hero__title">Where <span class="n">noise</span> meets <span class="a">air</span>.</h1>
+      <p class="hero__lede">Two invisible exposures, born of the same traffic, arriving at the same body — and quietly doubling the harm.</p>
+      <p class="hero__sub">An immersive look at the convergence. <strong>Best with sound on &amp; headphones.</strong></p>
+      <div class="scroll-cue" aria-hidden="true"><span>See where they meet</span><i class="scroll-cue__line"></i></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 · ONE SOURCE -->
+    <section class="chapter chapter--sticky" id="source" data-chapter="01">
+      <div class="chapter__viz"><canvas data-viz="source" aria-label="A road emitting sound rings and pollution particles at the same time."></canvas></div>
+      <div class="chapter__content">
+        <div class="step step--intro"><p class="chapter__num">01 — One Source</p><h2>They come from the same place.</h2></div>
+        <div class="step"><p>We study them in separate reports, but on the street they are inseparable. <strong>Road traffic</strong> is the dominant source of urban noise <em>and</em> a leading source of its air pollution — the same engines, the same tyres, the same congestion.</p></div>
+        <div class="step step--quiet"><p class="pull">One car sends out a <span class="n">sound wave</span> and a <span class="a">plume of particles</span> in the same instant. Where you hear traffic, you breathe it too.</p></div>
+      </div>
+    </section>
+
+    <!-- shared-source cards + 24h co-variation -->
+    <section class="chapter chapter--block" data-chapter="·">
+      <div class="chapter__content chapter__content--wide">
+        <div class="sources" id="sourceCards"></div>
+        <div class="feature feature--reverse" style="margin-top:1vh">
+          <div class="feature__text">
+            <h3><span class="idx">↻</span> They rise and fall together</h3>
+            <p id="diurnalNote"></p>
+          </div>
+          <div class="feature__viz" style="padding:1.4rem">
+            <canvas data-viz="diurnal" style="height:260px" aria-label="A 24-hour chart: traffic noise and NO2 both peak at the morning and evening rush."></canvas>
+            <button type="button" class="ghost-btn sonify-btn" id="sonifyBtn" aria-pressed="false">▶ Hear a day of traffic</button>
+            <p class="muted-note sonify-note">Sound on. The drone is the air (PM2.5); the pulses are the noise — both surge at rush hour.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · THE SHAPE OF A DAY (guided phase-portrait walkthrough) -->
+    <section class="chapter chapter--sticky" id="shape" data-chapter="02">
+      <div class="chapter__viz">
+        <canvas data-viz="dayshape" aria-label="A phase portrait built step by step: the 24-hour day drawn as a loop with traffic noise on the horizontal axis and air pollution on the vertical axis, with a highlighted corner for hours that are both loud and polluted."></canvas>
+      </div>
+      <div class="chapter__content">
+        <div class="step step--intro" data-shape="0"><p class="chapter__num">02 — The Shape of a Day</p><h2>Stop watching the clock.</h2></div>
+        <div class="step" data-shape="0"><p>A timeline shows you <em>when</em>. But it hides the thing that matters most — how often noise and air are bad <strong>at the same instant</strong>. So let's throw the clock away. Here is one axis for <span class="n">noise</span>, one for <span class="a">air</span>. Each dot is one hour of a real co-located day.</p></div>
+        <div class="step" data-shape="1"><p>Now walk the hours in order and join them. The day closes into a single <strong>loop in exposure space</strong> — a portrait. Quiet, clean night sits in the calm lower-left; every rush hour swings the loop up and to the right.</p></div>
+        <div class="step" data-shape="2"><p>This corner is the one that counts: <span class="a" style="color:#FF4D9D">loud <em>and</em> dirty in the same breath</span>, where the cardiovascular hits compound. The deeper and longer the loop reaches in here, the worse the day — <strong id="shapeStatInline">…</strong></p></div>
+        <div class="step" data-shape="3"><p>And here is the point a yearly average can never make. Drag the street from leafy to arterial: the <em>mean</em> barely moves, but the <strong>shape</strong> — and the time spent in the red corner — transforms.</p>
+          <label class="slider-row"><span class="lab">Traffic intensity <output id="dayShapeOut">typical street</output></span><input id="dayShapeSlider" type="range" min="-12" max="18" value="0" step="1" aria-label="Shift the whole day's traffic intensity from quiet street to busy arterial" /></label>
+          <p class="muted-note" id="dayShapeStat"></p>
+          <p class="muted-note" style="opacity:.7">A phase portrait of the author's co-located 24-hour series — a proposed lens for seeing co-exposure, not a clinical risk score.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · THE CONVERGENCE -->
+    <section class="chapter chapter--block" id="convergence" data-chapter="02">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">02 — The Convergence</p>
+          <h2>Two exposures, one pathway.</h2>
+          <p class="standfirst">Inside the body, the two stop being separate. Noise and air pollution funnel into the <em>same</em> chain of damage — and converge on the same organ system.</p>
+        </div>
+
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">i.</span> Different doors, one building</h3>
+            <ol class="pathways" id="pathways"></ol>
+            <p class="cite" id="pathwaySrc"></p>
+          </div>
+          <div class="feature__viz" style="background:transparent;border:none">
+            <div class="combo">
+              <div class="combo__viz"><canvas data-viz="converge" aria-label="Two streams — noise and particles — converging on a heart whose stress rises with the combined load."></canvas></div>
+              <div class="combo__controls">
+                <p class="muted-note" style="margin-bottom:.2rem">Pick a street — or set it yourself. The heart shows the combined load; the bars, the disease risks.</p>
+                <div class="scenarios" id="scenarioChips"></div>
+                <label class="slider-row slider-row--noise"><span class="lab">Road-traffic noise <output id="noiseOut">62 dB</output></span><input id="noiseSlider" type="range" min="45" max="80" value="62" step="1" aria-label="Road-traffic noise Lden" /></label>
+                <label class="slider-row slider-row--air"><span class="lab">Annual PM2.5 <output id="airOut">18 µg/m³</output></span><input id="airSlider" type="range" min="5" max="60" value="18" step="1" aria-label="Annual PM2.5" /></label>
+                <div class="combo__result">
+                  <div class="outcomes" id="outcomeList"></div>
+                  <p class="muted-note" id="comboNote"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · THE EVIDENCE -->
+    <section class="chapter chapter--block" id="evidence" data-chapter="03">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">03 — The Evidence</p>
+          <h2>Two effects, not one counted twice.</h2>
+          <p class="standfirst">The hard part isn't noticing harm near traffic — it's proving that noise and air <em>each</em> cause their own. Cohorts of millions, followed for years, have done exactly that.</p>
+        </div>
+        <div class="dz-wrap">
+          <h3><span class="idx">i.</span> Untangling the two</h3>
+          <p id="disentangleNote"></p>
+          <div class="disentangle" id="disentangle"></div>
+          <p class="cite" id="disentangleSrc"></p>
+        </div>
+        <div class="evidence" id="evidenceGrid"></div>
+      </div>
+    </section>
+
+    <!-- 04 · THE NIGHT -->
+    <section class="chapter chapter--block" id="night" data-chapter="04">
+      <div class="chapter__content">
+        <div class="step step--intro"><p class="chapter__num">04 — The Night</p><h2>After dark, they compound.</h2></div>
+        <div class="step"><p id="nightText"></p></div>
+        <div class="step step--quiet"><p class="pull">The hours meant for <em>repair</em> become hours of accumulating harm.</p></div>
+      </div>
+    </section>
+
+    <!-- 05 · THE RECOVERY WINDOW (signature) -->
+    <section class="chapter chapter--block" id="recovery" data-chapter="05">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">05 — The Recovery Window</p>
+          <h2>Same average. Different fate.</h2>
+          <p class="standfirst">A new way to read the harm. The day's <em>average</em> hides the one thing the body needs most — the hours it can actually repair.</p>
+        </div>
+
+        <div class="recovery">
+          <div class="recovery__viz">
+            <canvas data-viz="recovery" aria-label="A 24-hour timeline of traffic noise and air pollution showing the recovery window — the hours when both are low enough for the body to repair."></canvas>
+          </div>
+          <div class="recovery__panel">
+            <p class="muted-note">Two streets, normalized to the <strong>same 24-hour average</strong>. Switch between them — only the <em>shape</em> changes.</p>
+            <div class="scenarios" id="profileChips"></div>
+            <div class="recovery__readout">
+              <div class="rmetric"><span class="rmetric__v" id="rwHours">—</span><span class="rmetric__k">recovery-window hours / day<small>both noise &amp; air below the repair line</small></span></div>
+              <div class="rmetric rmetric--debt"><span class="rmetric__v" id="rDebt">—</span><span class="rmetric__k">restoration debt / year<small>night repair-hours lost to exceedance</small></span></div>
+            </div>
+            <div class="recovery__means" id="rMeans"></div>
+            <p class="muted-note" id="profileNote"></p>
+          </div>
+        </div>
+
+        <div class="step step--quiet"><p class="pull">Two people, the <em>same</em> annual number. One sleeps inside a recovery window; the other never gets one. <span class="a">The average can't tell them apart.</span></p></div>
+        <p class="cite" id="recoverySrc"></p>
+      </div>
+    </section>
+
+    <!-- TWO LIVES (companion to the recovery window) -->
+    <section class="chapter chapter--block" id="twolives" data-chapter="·">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <h2>Two lives, the same number.</h2>
+          <p class="standfirst">Two residents whose days share an identical 24-hour average — the single figure a regulator would file. Watch how differently those days actually let the body recover.</p>
+        </div>
+        <div class="twolives">
+          <figure class="life">
+            <figcaption>Resident A · set-back street</figcaption>
+            <canvas id="lifeA" aria-label="Resident A's 24-hour exposure and recovery window."></canvas>
+            <div class="life__r"><b id="lifeArw">—</b> recovery hrs/day · <b id="lifeAdebt">—</b> debt/yr</div>
+          </figure>
+          <figure class="life life--bad">
+            <figcaption>Resident B · highway-adjacent</figcaption>
+            <canvas id="lifeB" aria-label="Resident B's 24-hour exposure and recovery window."></canvas>
+            <div class="life__r"><b id="lifeBrw">—</b> recovery hrs/day · <b id="lifeBdebt">—</b> debt/yr</div>
+          </figure>
+        </div>
+        <p class="pull" style="margin:2vh auto 0">Same average. <span class="a">One body sleeps; the other never stands down.</span></p>
+      </div>
+    </section>
+
+    <!-- 06 · DOUBLE BURDEN -->
+    <section class="chapter chapter--block" id="justice" data-chapter="06">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">06 — Double Burden</p>
+          <h2>The same blocks carry both.</h2>
+          <p class="standfirst">Co-exposure isn't random. The loudest nights and the dirtiest air fall on the same neighborhoods — and the burdens concentrate.</p>
+        </div>
+        <div class="stressors"><div id="stressorChart"></div></div>
+        <blockquote class="justice-quote"><p id="justiceText"></p><cite id="justiceSource"></cite></blockquote>
+      </div>
+    </section>
+
+    <!-- 07 · ON THE GROUND (real sensors + personalizer) -->
+    <section class="chapter chapter--block" id="ground" data-chapter="07">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">07 — On the Ground</p>
+          <h2>Where the two are measured together.</h2>
+          <p class="standfirst" id="groundIntro"></p>
+        </div>
+
+        <!-- real co-located sensor network -->
+        <div class="ground-map">
+          <div id="sensorMap" class="ground-map__canvas" role="img" aria-label="Map of co-located noise and air sensor sites in Howard County, Maryland."></div>
+          <div class="ground-map__side">
+            <div class="ground-legend" id="sensorLegend"></div>
+            <div class="ground-time">
+              <label class="slider-row"><span class="lab">Daily rhythm <output id="sensorHourOut">08:00</output></span><input id="sensorHour" type="range" min="0" max="23" value="8" step="1" aria-label="Hour of day" /></label>
+              <p class="muted-note" id="sensorTimeNote"></p>
+            </div>
+            <div class="ground-sites" id="sensorSites"></div>
+            <p class="muted-note" id="sensorNote"></p>
+          </div>
+        </div>
+
+        <!-- your exposure shape (personalizer) -->
+        <div class="feature expo">
+          <div class="feature__text">
+            <h3><span class="idx">★</span> Your exposure shape</h3>
+            <p>Put yourself in the picture. Enter a place and see <em>your</em> live air, how the nearest big road may be misallocating it, and the recovery window your day might allow.</p>
+            <form class="expo-form" id="expoForm" autocomplete="off">
+              <input type="text" id="expoInput" placeholder="Type a city or address" aria-label="City or address" />
+              <button type="submit" class="ghost-btn" id="expoGo">Reveal →</button>
+            </form>
+            <button type="button" class="expo-geo" id="expoGeo">…or use my location</button>
+            <p class="expo-consent muted-note" id="expoConsent"></p>
+            <p class="expo-status" id="expoStatus" hidden></p>
+          </div>
+          <div class="feature__viz expo-result" id="expoResult" hidden>
+            <canvas id="expoCard" aria-label="Your personal exposure summary card."></canvas>
+            <div class="expo-actions">
+              <button type="button" class="ghost-btn" id="expoShare">Share / save this card</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- explore the data yourself -->
+        <div class="datadl">
+          <div class="datadl__text">
+            <h3><span class="idx">⬇</span> Explore the data yourself</h3>
+            <p class="muted-note">Nothing here is a black box. Download the series behind this page — the 24-hour noise/air co-variation, the recovery-window profiles, the risk coefficients, and the (approximate) sensor sites — as a single CSV, and check the full methods.</p>
+          </div>
+          <div class="datadl__actions">
+            <button type="button" class="ghost-btn" id="dlCsv">↓ Download CSV</button>
+            <a class="ghost-btn" href="#about">Methods &amp; sources →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN THE STREET (interactive 3D) -->
+    <section class="chapter chapter--block" id="street" data-chapter="·">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">Interactive · design the street</p>
+          <h2>Now you fix it.</h2>
+          <p class="standfirst">One street, both exposures, in 3-D. Change the traffic, electrify it, raise a barrier, plant trees — and watch <em>and hear</em> the noise and the air at the house fall together.</p>
+        </div>
+        <div class="street3d">
+          <div class="street3d__stage">
+            <div id="cityCanvas" class="street3d__canvas" aria-label="An interactive 3-D street scene; adjust the controls to change the noise and air pollution reaching a home."></div>
+            <div class="street3d__hud">
+              <div class="s3metric"><span class="s3metric__k">Noise at home</span><b id="s3noise">—</b><small>dB L<sub>den</sub></small></div>
+              <div class="s3metric s3metric--air"><span class="s3metric__k">NO₂</span><b id="s3no2">—</b><small>µg/m³</small></div>
+              <div class="s3metric s3metric--air"><span class="s3metric__k">PM2.5</span><b id="s3pm">—</b><small>µg/m³</small></div>
+            </div>
+            <button id="s3sound" class="ghost-btn street3d__sound" aria-pressed="false">🔊 Hear it</button>
+            <p class="street3d__hint">drag to orbit ↻</p>
+          </div>
+          <div class="street3d__controls">
+            <div class="s3ctrl">
+              <span class="s3ctrl__lab">Traffic volume</span>
+              <div class="scenarios" id="s3traffic"><button type="button" class="chip" data-v="0.3">Low</button><button type="button" class="chip is-active" data-v="0.6">Medium</button><button type="button" class="chip" data-v="1">High</button></div>
+            </div>
+            <label class="slider-row"><span class="lab">Speed <output id="s3speedOut">50 km/h</output></span><input id="s3speed" type="range" min="20" max="70" value="50" step="5" /></label>
+            <label class="slider-row slider-row--air"><span class="lab">Electric vehicles <output id="s3evOut">0%</output></span><input id="s3ev" type="range" min="0" max="100" value="0" step="5" /></label>
+            <label class="slider-row"><span class="lab">Roadside barrier <output id="s3barOut">0 m</output></span><input id="s3bar" type="range" min="0" max="3" value="0" step="0.5" /></label>
+            <label class="s3check"><input type="checkbox" id="s3trees" /> <span>Plant a tree buffer</span></label>
+            <div class="s3result">
+              <div class="combo__bar"><i class="b-noise" id="s3barFill"></i></div>
+              <p class="muted-note" id="s3verdict"></p>
+            </div>
+            <div class="scenarios"><button type="button" class="chip" id="s3preset">↺ Quiet-and-clean street</button><button type="button" class="chip" id="s3reset">Status quo</button></div>
+          </div>
+        </div>
+        <p class="muted-note" id="s3cite">Illustrative engineering model — barrier insertion loss, vegetation attenuation, and the way speed and electrification shift tyre-vs-engine noise and tailpipe emissions. Not a site-specific prediction.</p>
+      </div>
+    </section>
+
+    <!-- THESIS INTERSTITIAL -->
+    <section class="thesis" id="thesis" data-chapter="·">
+      <div class="thesis__inner">
+        <p class="thesis__kicker" id="thesisKicker"></p>
+        <h2 class="thesis__title" id="thesisTitle"></h2>
+        <p class="thesis__body" id="thesisBody"></p>
+        <p class="thesis__facet" id="thesisFacet"></p>
+        <p class="thesis__direction" id="thesisDirection"></p>
+        <a class="thesis__cross" id="thesisCross" href="#"></a>
+      </div>
+    </section>
+
+    <!-- 08 · FORWARD -->
+    <section class="chapter chapter--block" id="forward" data-chapter="08">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">08 — The Path Forward</p>
+          <h2>Fix the source, fix both.</h2>
+          <p class="standfirst">Because they share a source and a path, the best interventions cut <em>both</em> at once — a rare two-for-one in public health.</p>
+        </div>
+        <div class="solutions" id="solutionsGrid"></div>
+        <div class="closing">
+          <p class="closing__line">Quiet the street and you clear its air.</p>
+          <p class="closing__sub">The same barrier, the same electric bus, the same protected night defends a body from <span class="n">both</span> at once.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" data-chapter="·">
+      <div class="about__inner">
+        <div class="about__author">
+          <p class="chapter__num">About this work</p>
+          <h3 id="authorLine"></h3>
+          <p id="authorBio"></p>
+        </div>
+        <div class="about__sources">
+          <h4>Selected sources</h4>
+          <p class="muted-note">Drawn from the cardiovascular & environmental epidemiology below. Journal sources link to their DOI; illustrative elements are labelled.</p>
+          <ul class="ref-list" id="refList"></ul>
+          <details class="methods"><summary>Methods &amp; limitations</summary><ul class="methods__list" id="methodsList"></ul></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>An immersive science-communication piece on the convergence of noise &amp; air pollution. Original writing and visualizations; data attributed above.</p>
+    <p style="margin-top:.6rem"><a href="../index.html">← All three projects</a> &nbsp;·&nbsp; <a href="#top">Top ↑</a></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/viz.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/city3d.js" defer></script>
+</body>
+</html>

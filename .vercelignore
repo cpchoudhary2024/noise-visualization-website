@@ -1,0 +1,5 @@
+# Build pipeline & docs — not part of the served site.
+# (data-live.json IS served; only the raw inputs/scripts are excluded.)
+build-data.js
+data-raw/
+DATA-INGEST.md

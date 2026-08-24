@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unbreathable — Air Pollution & the Human Body</title>
+  <meta name="description" content="An immersive, scientifically grounded journey through air pollution and human health — from the pollutants you can't see to the particle's path through your body." />
+  <meta name="theme-color" content="#0E1112" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='6' fill='%23E8A33D'/&gt;&lt;/svg&gt;" />
+  <meta property="og:title" content="Unbreathable — Air Pollution & the Human Body" />
+  <meta property="og:description" content="Air is invisible. Pollution is slow violence. Made visible." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#air">Skip to main content</a>
+  <a class="backlink" href="../index.html">← Both projects</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <nav class="chapter-nav" aria-label="Chapters">
+    <ul id="chapterNav">
+      <li><a href="#air" data-target="air"><span></span><em>The Air</em></a></li>
+      <li><a href="#pollutants" data-target="pollutants"><span></span><em>The Pollutants</em></a></li>
+      <li><a href="#measuring" data-target="measuring"><span></span><em>Measuring</em></a></li>
+      <li><a href="#breathed" data-target="breathed"><span></span><em>The Breathed City</em></a></li>
+      <li><a href="#body" data-target="body"><span></span><em>The Body</em></a></li>
+      <li><a href="#vulnerable" data-target="vulnerable"><span></span><em>Unequal Air</em></a></li>
+      <li><a href="#history" data-target="history"><span></span><em>A Century of Smog</em></a></li>
+      <li><a href="#justice" data-target="justice"><span></span><em>The Breathing Line</em></a></li>
+      <li><a href="#forward" data-target="forward"><span></span><em>The Path Forward</em></a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <canvas class="hero__canvas" data-viz="herohaze" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow">Air pollution &amp; human health</p>
+      <h1 class="hero__title">The air is <em>not</em> empty.</h1>
+      <p class="hero__lede">It carries a fine, invisible violence into your body with every breath. Here is what you cannot see.</p>
+      <p class="hero__sub">An immersive field guide to the air you breathe.</p>
+      <div class="scroll-cue" aria-hidden="true"><span>Breathe in, scroll down</span><i class="scroll-cue__line"></i></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 · THE AIR -->
+    <section class="chapter chapter--sticky" id="air" data-chapter="01">
+      <div class="chapter__viz">
+        <canvas data-viz="haze" aria-label="An atmospheric haze that thickens with pollution as you scroll."></canvas>
+        <div class="aqi-live" aria-hidden="true"><div class="aqi-live__val"><span id="aqiLiveVal">14</span></div><div class="aqi-live__label" id="aqiLiveCat">good air</div></div>
+      </div>
+      <div class="chapter__content">
+        <div class="step step--intro"><p class="chapter__num">01 — The Air</p><h2>Slow violence, one breath at a time.</h2></div>
+        <div class="step"><p>You can't see it, so you forgive it. But <strong id="breatheStat">99%</strong> of people on Earth breathe air that exceeds the World Health Organization's safety limits.</p></div>
+        <div class="step"><p>Outdoor air pollution kills an estimated <strong id="deathStat">4.2 million</strong> people every year — more than malaria and HIV combined. It is the slowest, quietest violence there is.</p></div>
+        <div class="step step--quiet"><p class="pull">The sky looks fine. That's exactly the problem. <em>Watch it thicken as you scroll.</em></p></div>
+      </div>
+    </section>
+
+    <!-- 02 · THE POLLUTANTS -->
+    <section class="chapter chapter--block" id="pollutants" data-chapter="02">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">02 — The Pollutants</p>
+          <h2>Meet what you're breathing.</h2>
+          <p class="standfirst">"Air pollution" is not one thing. It's a cast of distinct chemicals and particles — each with its own source, its own organ, its own way of doing harm.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature__text">
+            <h3><span class="idx">i.</span> One number for the whole sky</h3>
+            <p>The Air Quality Index folds the worst pollutant of the moment into a single 0–500 scale. Drag it: watch the colour — and the health message — change.</p>
+            <p class="muted-note">It's built from up to six "criteria" pollutants and reports whichever sub-index is worst right now:</p>
+            <div class="aqi-components" id="aqiComponents"></div>
+          </div>
+          <div class="aqi-tool feature__viz">
+            <canvas data-viz="aqi" aria-label="An AQI gauge from 0 to 500."></canvas>
+            <div class="aqi-readout">
+              <div class="aqi-readout__val"><span id="aqiVal">42</span></div>
+              <div class="aqi-readout__cat" id="aqiCat">—</div>
+              <div class="aqi-readout__text" id="aqiText"></div>
+            </div>
+            <input type="range" id="aqiSlider" min="0" max="450" value="42" step="1" aria-label="Air Quality Index value" />
+          </div>
+        </div>
+
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">ii.</span> Why 2.5 microns is the number that matters</h3>
+            <p>Particles are sorted by diameter. Your nose and throat catch the coarse stuff. But <strong>PM2.5</strong> — a particle about <strong>1/25th the width of a human hair</strong> — is small enough to slip past every defence, deep into the lung, and across into the blood.</p>
+          </div>
+          <div class="psize feature__viz">
+            <canvas data-viz="psize" aria-label="A to-scale comparison of a human hair, PM10 and PM2.5."></canvas>
+          </div>
+        </div>
+
+        <div class="pollutant-lab">
+          <p class="pollutant-lab__hint">A sample of city air — this is what's drifting in it. <strong>Click any pollutant</strong> to see what it is and what it does.</p>
+          <div class="pollutant-stage">
+            <canvas data-viz="pollutants" id="pollutantCanvas" aria-label="Pollutant molecules drifting in the air; click one to learn about it."></canvas>
+            <div class="pollutant-detail" id="pollutantDetail" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · MEASURING -->
+    <section class="chapter chapter--block" id="measuring" data-chapter="03">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">03 — Measuring the Invisible</p>
+          <h2>The number is harder to trust than it looks.</h2>
+          <p class="standfirst">Air quality is hyper-local and the instruments are fragile. Turning a messy sensor stream into a defensible reading is the real science — and where the gaps hide.</p>
+        </div>
+        <div class="mcards" id="measureCards"></div>
+      </div>
+    </section>
+
+    <!-- 04 · THE BREATHED CITY (signature) -->
+    <section class="chapter chapter--bodyscroll" id="breathed" data-chapter="04">
+      <div class="bodyscroll__intro">
+        <p class="chapter__num">04 — The Breathed City</p>
+        <h2>You don't breathe the average. You breathe the gradient.</h2>
+        <p class="standfirst">Walk away from the road. Three pollutants fade at three different speeds — and the official monitor sits in the gap between them.</p>
+      </div>
+      <div class="bodyscroll">
+        <div class="bodyscroll__sticky">
+          <canvas data-viz="roadgradient" id="roadCanvas" aria-label="A cross-section from a road outward; ultrafine particles, NO₂ and PM2.5 decay at different rates while a setback monitor reads only its own location."></canvas>
+          <div class="body-hud body-hud--grad" aria-hidden="true">
+            <div class="body-hud__row"><span class="body-hud__k">At you</span><span class="body-hud__v" id="gradAtYou">—</span><span class="body-hud__cat">NO₂ µg/m³</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">Monitor</span><span class="body-hud__v" id="gradMonitor">—</span><span class="body-hud__cat">µg/m³ · setback</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">Lived</span><span class="body-hud__v" id="gradPop">—</span><span class="body-hud__cat">pop-weighted</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">Under-read</span><span class="body-hud__v" id="gradMiss">—</span><span class="body-hud__cat">misallocation</span></div>
+            <label class="grad-monitor"><span>Move the monitor · <output id="monOut">280 m</output></span><input type="range" id="monitorSlider" min="20" max="500" value="280" step="5" aria-label="Monitor distance from the road" /></label>
+            <p class="body-hud__foot" id="gradFoot"></p>
+          </div>
+        </div>
+        <div class="bodyscroll__steps" id="breathedSteps"></div>
+      </div>
+      <div class="chapter__content chapter__content--wide">
+        <p class="cite" id="gradientCite"></p>
+      </div>
+    </section>
+
+    <!-- 05 · THE BODY (centerpiece) -->
+    <section class="chapter chapter--bodyscroll" id="body" data-chapter="05">
+      <div class="bodyscroll__intro">
+        <p class="chapter__num">05 — The Body Under Assault</p>
+        <h2>Watch the air get inside you.</h2>
+        <p class="standfirst">One glass body. <strong>Scroll to worsen the air</strong> — the lungs draw it in, and the cost arrives: organ by organ, and in years of life lost. Exposure, made visible.</p>
+      </div>
+      <div class="bodyscroll">
+        <div class="bodyscroll__sticky">
+          <canvas data-viz="bodyorgans" id="bodyCanvas" aria-label="A transparent human body whose organs inflame as air pollution and cumulative exposure rise. Hover or tap an organ for detail."></canvas>
+          <div class="organ-tip" id="organTip" hidden></div>
+          <div class="body-hud" aria-hidden="true">
+            <div class="body-hud__row"><span class="body-hud__k">AQI</span><span class="body-hud__v" id="bodyAqi">21</span><span class="body-hud__cat" id="bodyAqiCat">Good</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">PM2.5</span><span class="body-hud__v" id="bodyPM">5</span><span class="body-hud__cat">µg/m³ · annual</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">Life lost</span><span class="body-hud__v" id="bodyExposure">0 yrs</span><span class="body-hud__cat">over a lifetime</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">Breaths</span><span class="body-hud__v" id="bodyBreaths">0</span><span class="body-hud__cat">since you arrived</span></div>
+            <div class="body-hud__row"><span class="body-hud__k">Inhaled</span><span class="body-hud__v" id="bodyInhaled">0</span><span class="body-hud__cat">µg PM2.5 (est.)</span></div>
+            <ul class="body-hud__legend">
+              <li data-organ="lungs"><i></i>Lungs</li><li data-organ="heart"><i></i>Heart</li>
+              <li data-organ="brain"><i></i>Brain</li><li data-organ="womb"><i></i>Reproductive</li>
+            </ul>
+            <p class="body-hud__foot">life-years lost from a <strong>lifetime</strong> breathing this air, vs the WHO guideline (AQLI). Hover an organ for detail.</p>
+          </div>
+        </div>
+        <div class="bodyscroll__steps" id="bodySteps"></div>
+      </div>
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--full">
+          <div class="organs" id="organGrid"></div>
+          <div class="process-note" id="processNote"></div>
+        </div>
+        <div class="step step--stat">
+          <p class="bigstat bigstat--harm"><span id="bodyStat">4.2M</span></p>
+          <p class="bigstat__label">deaths a year — air pollution is now a leading global risk factor for heart disease, stroke and lung cancer.</p>
+          <p class="cite">WHO; Global Burden of Disease; AQLI</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEEP ZOOM · THE CELL -->
+    <section class="chapter chapter--bodyscroll" id="cell" data-chapter="·">
+      <div class="bodyscroll__intro">
+        <p class="chapter__num">Deep zoom · the cell</p>
+        <h2>Down to where the damage begins.</h2>
+        <p class="standfirst">Zoom past the organ and the tissue, to a single cell — and watch what one particle actually does, in the language of biology: oxidative stress and inflammation.</p>
+      </div>
+      <div class="bodyscroll">
+        <div class="bodyscroll__sticky"><canvas data-viz="cell" aria-label="A zoom into a single cell where a PM2.5 particle triggers oxidative stress and inflammation."></canvas></div>
+        <div class="bodyscroll__steps" id="cellSteps"></div>
+      </div>
+    </section>
+
+    <!-- 05 · VULNERABLE -->
+    <section class="chapter chapter--block" id="vulnerable" data-chapter="06">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">06 — Unequal Air</p>
+          <h2>The same air, unequal harm.</h2>
+          <p class="standfirst">Pollution doesn't create equal risk — it multiplies existing risk. Four groups breathe the same air and pay a far higher price.</p>
+        </div>
+        <div class="vuln-grid" id="vulnGrid"></div>
+      </div>
+    </section>
+
+    <!-- 06 · HISTORY -->
+    <section class="chapter chapter--block" id="history" data-chapter="07">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">07 — A Century of Smog</p>
+          <h2>We have cleared the air before.</h2>
+          <p class="standfirst">The visible disasters forced the great victories. The danger now is invisible — and progress is fragile.</p>
+        </div>
+        <div class="timeline" id="timeline"></div>
+
+        <div class="wildfire">
+          <div class="wildfire__head"><h3>…and when the air ignites</h3><p id="wildfireNote"></p></div>
+          <div class="wildfire__stage">
+            <canvas data-viz="wildfire" aria-label="Air Quality Index across a wildfire week, spiking from good to hazardous."></canvas>
+            <div class="wildfire__readout">
+              <div class="wildfire__day" id="wfDay">Mon</div>
+              <div class="wildfire__aqi"><span id="wfAqi">42</span><small id="wfCat">Good</small></div>
+              <button class="ghost-btn" id="wfPlay">▶ Play the week</button>
+            </div>
+          </div>
+          <p class="muted-note" id="wildfireCite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · JUSTICE -->
+    <section class="chapter chapter--block" id="justice" data-chapter="08">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">08 — The Breathing Line</p>
+          <h2>Pollution follows the map of power.</h2>
+          <p class="standfirst">Who lives beside the highway, the port, the plant is not an accident of geography. It is the residue of decades of policy.</p>
+        </div>
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">i.</span> The redline became a breathing line</h3>
+            <p id="redlineNote"></p>
+            <div class="seg" role="group" aria-label="Map view">
+              <button type="button" data-redmode="redline" class="is-active">1937 · HOLC grades</button>
+              <button type="button" data-redmode="pollution">Today · pollution</button>
+            </div>
+            <div class="redline-legend" id="redlineLegend"></div>
+          </div>
+          <div class="redline-tool feature__viz"><canvas data-viz="redline" aria-label="A stylized city grid showing 1930s redline grades morphing into present-day pollution."></canvas></div>
+        </div>
+        <div class="stressors"><div id="stressorChart"></div></div>
+        <blockquote class="justice-quote"><p id="justiceText"></p><cite id="justiceSource"></cite></blockquote>
+      </div>
+    </section>
+
+    <!-- THESIS INTERSTITIAL -->
+    <section class="thesis" id="thesis" data-chapter="·">
+      <div class="thesis__inner">
+        <p class="thesis__kicker" id="thesisKicker"></p>
+        <h2 class="thesis__title" id="thesisTitle"></h2>
+        <p class="thesis__body" id="thesisBody"></p>
+        <p class="thesis__facet" id="thesisFacet"></p>
+        <p class="thesis__direction" id="thesisDirection"></p>
+        <a class="thesis__cross" id="thesisCross" href="#"></a>
+      </div>
+    </section>
+
+    <!-- 09 · FORWARD -->
+    <section class="chapter chapter--block" id="forward" data-chapter="09">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">09 — The Path Forward</p>
+          <h2>Breathable is a choice.</h2>
+          <p class="standfirst">Air pollution is human-made — which makes it human-solvable. We have the tools, across every scale.</p>
+        </div>
+        <div class="solutions" id="solutionsGrid"></div>
+        <div class="closing">
+          <p class="closing__line">What we can measure, we can change.</p>
+          <p class="closing__sub">Every cleaner engine, every protected lung, every sensor in a forgotten neighborhood is a breath given back.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" data-chapter="·">
+      <div class="about__inner">
+        <div class="about__author">
+          <p class="chapter__num">About this work</p>
+          <h3 id="authorLine"></h3>
+          <p id="authorBio"></p>
+        </div>
+        <div class="about__sources">
+          <h4>Selected sources</h4>
+          <p class="muted-note">Figures are drawn from the WHO, US EPA, the Global Burden of Disease, and the peer-reviewed literature below. Journal sources link to their DOI. Illustrative comparisons (e.g. neighborhood indices) are labelled as such.</p>
+          <ul class="ref-list" id="refList"></ul>
+          <details class="methods"><summary>Methods &amp; limitations</summary><ul class="methods__list" id="methodsList"></ul></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>An immersive science-communication piece on air pollution &amp; health. Original writing and visualizations; all data attributed above.</p>
+    <p style="margin-top:.6rem"><a href="../index.html">← Back to both projects</a> &nbsp;·&nbsp; <a href="#top">Top ↑</a></p>
+  </footer>
+
+  <div class="rm-note" id="rmNote" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/viz.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

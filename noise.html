@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Still Listening — The Hidden Health Cost of Noise</title>
+  <meta name="description" content="An immersive, scientifically grounded journey through environmental noise and its impact on the human body — from the physics of sound to the cardiovascular cost of a sleepless city." />
+  <meta name="theme-color" content="#070B12" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='6' fill='%23FF2E4D'/&gt;&lt;/svg&gt;" />
+  <meta property="og:title" content="Still Listening — The Hidden Health Cost of Noise" />
+  <meta property="og:description" content="Long after you tune out the traffic, your body is still listening. Scroll into the science of environmental noise and health." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-noise.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og-noise.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <canvas class="preloader__wave" id="preloaderWave" aria-hidden="true"></canvas>
+    <div class="preloader__label">Still&nbsp;Listening</div>
+  </div>
+
+  <a class="skip-link" href="#soundscape">Skip to main content</a>
+
+  <a class="backlink" href="index.html">← All projects</a>
+
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <nav class="chapter-nav" aria-label="Chapters">
+    <ul id="chapterNav">
+      <li><a href="#soundscape" data-target="soundscape"><span></span><em>The Soundscape</em></a></li>
+      <li><a href="#anatomy" data-target="anatomy"><span></span><em>Anatomy of Sound</em></a></li>
+      <li><a href="#measuring" data-target="measuring"><span></span><em>Measuring the Invisible</em></a></li>
+      <li><a href="#body" data-target="body"><span></span><em>The Body's Response</em></a></li>
+      <li><a href="#vulnerability" data-target="vulnerability"><span></span><em>Differential Vulnerability</em></a></li>
+      <li><a href="#cumulative" data-target="cumulative"><span></span><em>Cumulative Burden</em></a></li>
+      <li><a href="#forward" data-target="forward"><span></span><em>The Path Forward</em></a></li>
+    </ul>
+  </nav>
+
+  <!-- ====================== HERO ====================== -->
+  <header class="hero" id="top">
+    <canvas class="hero__canvas" data-viz="hero" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow">Environmental noise &amp; human health</p>
+      <h1 class="hero__title">Still<span>&nbsp;</span>Listening</h1>
+      <p class="hero__lede">Sound doesn't stop at your ears. Long after you've tuned out the traffic, your body is still listening — and quietly paying for it.</p>
+      <p class="hero__sub">An immersive field guide to the sound you've stopped hearing. <strong>Best with sound on.</strong></p>
+      <div class="hero__mic"><button class="audio-btn" id="heroMic">🎙 Let the site listen to your room</button></div>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll to begin</span><i class="scroll-cue__line"></i></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================== 01 · THE SOUNDSCAPE ====================== -->
+    <section class="chapter chapter--soundscape" id="soundscape" data-chapter="01">
+      <div class="chapter__viz">
+        <canvas data-viz="soundscape" aria-label="An animated field of sound sources whose ripples and particles intensify as a city's noise accumulates."></canvas>
+        <div class="soundscape__meter" aria-hidden="true">
+          <div class="soundscape__meter-val"><span id="ambientDb">28</span><small>dBA</small></div>
+          <div class="soundscape__meter-label" id="ambientLabel">a quiet night</div>
+        </div>
+      </div>
+      <div class="chapter__content">
+        <div class="step step--intro"><p class="chapter__num">01 — The Soundscape</p><h2>Listen to a city wake up.</h2></div>
+        <div class="step"><p>Close your eyes on a still night and the world sits near <strong>30 decibels</strong> — a whisper, a refrigerator two rooms away, the sound of your own breathing.</p></div>
+        <div class="step"><p>Then the morning arrives. A bus pulls out. A siren three blocks over. Ten thousand tires meeting wet asphalt. The <em>floor</em> of the soundscape rises — and it never fully comes back down.</p></div>
+        <div class="step"><p>By rush hour, the quietest moment in a dense neighborhood can be louder than the World Health Organization says a bedroom should ever be at night.</p></div>
+        <aside class="thread" data-thread="soundscape"></aside>
+        <div class="step step--quiet"><p class="pull">We adapt to it. That's the danger. The mind stops noticing what the body never stops processing.</p></div>
+      </div>
+    </section>
+
+    <!-- ====================== 02 · THE ANATOMY OF SOUND ====================== -->
+    <section class="chapter chapter--measuring" id="anatomy" data-chapter="02">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">02 — The Anatomy of Sound</p>
+          <h2>Before you can measure noise, you have to know what sound is.</h2>
+          <p class="standfirst">Three ideas unlock everything that follows: a wave, a logarithm, and the shape of the human ear.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature__text">
+            <h3><span class="idx">i.</span> Sound is pressure in motion</h3>
+            <p>A sound is just air being squeezed and released, racing outward at about <strong>343&nbsp;m/s</strong>. Two things describe it: how <em>fast</em> it oscillates — the <strong>frequency</strong>, heard as pitch — and how <em>hard</em> it pushes — the <strong>amplitude</strong>, heard as loudness.</p>
+            <div class="audio" data-audio>
+              <button class="audio-btn" data-act="tone">▶ Play this tone</button>
+              <button class="audio-btn" data-act="sweep">▶ Find the edge of your hearing</button>
+              <span class="audio-hint" id="sweepHz">click to play · uses sound</span>
+            </div>
+          </div>
+          <div class="wave-tool feature__viz">
+            <canvas data-viz="wave" aria-label="An animated sine wave whose frequency and amplitude you can change."></canvas>
+            <div class="wave-controls">
+              <label class="slider-row"><span>Frequency · pitch</span><input type="range" id="waveFreq" min="1" max="16" value="4" step="1" aria-label="Frequency" /><output id="waveFreqOut">low pitch</output></label>
+              <label class="slider-row"><span>Amplitude · loudness</span><input type="range" id="waveAmp" min="8" max="100" value="60" step="1" aria-label="Amplitude" /><output id="waveAmpOut">moderate</output></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">ii.</span> The decibel lies to your intuition</h3>
+            <p>Loudness is measured in decibels — a <strong>logarithmic</strong> scale. That single fact warps everything. A "modest" jump hides an explosion of physical energy:</p>
+            <div class="energy" id="energyBars" aria-label="How decibel steps map to sound energy"></div>
+            <p class="muted-note" id="dbRuleNote"></p>
+            <div class="audio" data-audio>
+              <button class="audio-btn" data-act="loud" data-db="45">▶ 45 dB · a quiet night</button>
+              <button class="audio-btn" data-act="loud" data-db="75">▶ 75 dB · a busy street</button>
+            </div>
+          </div>
+          <div class="db-explorer feature__viz">
+            <canvas data-viz="gauge" aria-label="A circular gauge showing the current decibel level."></canvas>
+            <div class="db-readout">
+              <div class="db-readout__value"><span id="dbValue">60</span><small>dBA</small></div>
+              <div class="db-readout__label" id="dbLabel">Normal conversation</div>
+              <div class="db-readout__note" id="dbNote"></div>
+            </div>
+            <input type="range" class="db-slider" min="10" max="140" value="60" step="1" id="dbSlider" aria-label="Sound level in decibels" />
+            <div class="db-ladder" id="dbLadder" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature__text">
+            <h3><span class="idx">iii.</span> Your meter hears like an ear, not a microphone</h3>
+            <p id="aweightNote"></p>
+            <p class="muted-note">The shaded band (1–4&nbsp;kHz) is where the ear is most sensitive — and, not by accident, where human speech lives. Levels reported in <abbr class="glo" data-term="dBA">dBA</abbr> have been bent to this curve.</p>
+            <div class="audio" data-audio>
+              <button class="audio-btn" data-act="mask">▶ Hear speech vanish into traffic</button>
+              <span class="audio-hint">speech + rising noise · uses sound</span>
+            </div>
+          </div>
+          <div class="aw-tool feature__viz">
+            <canvas data-viz="aweight" aria-label="The A-weighting frequency-response curve, showing how low frequencies are de-emphasized."></canvas>
+            <p class="aw-axis">frequency (Hz) →</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 03 · MEASURING THE INVISIBLE ====================== -->
+    <section class="chapter chapter--measuring" id="measuring" data-chapter="03">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">03 — Measuring the Invisible</p>
+          <h2>You cannot manage what you cannot measure — and noise resists measurement.</h2>
+          <p class="standfirst">A real soundscape never holds still. Turning hours of fluctuation into a single defensible number takes careful choices.</p>
+        </div>
+
+        <div class="feature feature--block">
+          <div class="feature__text feature__text--full">
+            <h3><span class="idx">i.</span> One soundscape, many numbers</h3>
+            <p>There is no single "loudness" of a place. Engineers report different metrics for different questions — and the difference between them is the difference between a quiet average and a sleepless night.</p>
+          </div>
+          <dl class="metrics" id="metricsList"></dl>
+        </div>
+
+        <!-- become the sensor: live microphone -->
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">ii.</span> Become the sensor</h3>
+            <p>This is the heart of the fieldwork — turning a fluctuating world into a trustworthy reading. Your device has a microphone. Point it at your own room and watch the soundscape resolve into a proper sound-level measurement, live.</p>
+            <p>Built to the logic of a real meter: pick a <strong>frequency weighting</strong> (<abbr class="glo" data-term="dBA">A</abbr>, C, or Z) and a <strong>time weighting</strong> (Fast / Slow), and it reports the equivalent level <abbr class="glo" data-term="Leq">L<sub>eq</sub></abbr>, the maximum, and the statistical levels <abbr class="glo" data-term="Ln">L<sub>10</sub>/L<sub>50</sub>/L<sub>90</sub></abbr> that environmental acousticians live by — over a true one-third-octave spectrum.</p>
+            <p class="muted-note">An estimate, not a certified <abbr class="glo" data-term="dBA">Class-1 meter</abbr>: absolute accuracy depends on your device's microphone. Type a known reference level (a calibrator, a Class-2 meter, or a phone SPL app) and hit <em>Calibrate</em> and it locks on. All processing stays in your browser — nothing is recorded or sent.</p>
+          </div>
+          <div class="mic-tool feature__viz">
+            <div class="mic-stage" id="micStage">
+              <div class="slm-toprow">
+                <div class="slm-primary">
+                  <span id="micVal">—</span><small><b id="slmWtLabel">A</b>-weighted dB · <b id="slmTwLabel">Fast</b></small>
+                  <span class="slm-flag" id="slmOverload" hidden>OVERLOAD</span>
+                </div>
+                <div class="slm-selectors">
+                  <div class="seg seg--sm" role="group" aria-label="Frequency weighting"><button type="button" data-wt="A" class="is-active">A</button><button type="button" data-wt="C">C</button><button type="button" data-wt="Z">Z</button></div>
+                  <div class="seg seg--sm" role="group" aria-label="Time weighting"><button type="button" data-tw="F" class="is-active">Fast</button><button type="button" data-tw="S">Slow</button></div>
+                </div>
+              </div>
+              <div class="mic-meter"><div class="mic-meter__fill" id="micBar"></div></div>
+              <div class="slm-metrics">
+                <div><span id="slmLeq">—</span><small>L<sub>eq</sub></small></div>
+                <div><span id="slmMax">—</span><small>L<sub>max</sub></small></div>
+                <div><span id="slmL10">—</span><small>L<sub>10</sub></small></div>
+                <div><span id="slmL50">—</span><small>L<sub>50</sub></small></div>
+                <div><span id="slmL90">—</span><small>L<sub>90</sub></small></div>
+              </div>
+              <canvas id="micOctave" aria-label="Live one-third-octave band spectrum from your microphone."></canvas>
+              <p class="slm-axis">⅓-octave bands · 25 Hz → 16 kHz</p>
+              <canvas id="micSpectro" aria-label="A live spectrogram of sound from your microphone."></canvas>
+              <div class="mic-cal">
+                <label class="slider-row mic-cal__slider"><span>Calibration offset</span><input type="range" id="micCal" min="60" max="120" value="96" step="0.5" aria-label="Calibration offset in decibels" /><output id="micCalOut">96.0</output></label>
+                <div class="mic-cal__ref">
+                  <span>True level?</span>
+                  <input type="number" id="micRef" placeholder="dB" min="20" max="120" step="0.1" aria-label="Known reference level in decibels" />
+                  <button type="button" class="audio-btn audio-btn--xs" id="micCalBtn">Calibrate to this</button>
+                </div>
+              </div>
+            </div>
+            <div class="mic-actions">
+              <button class="audio-btn audio-btn--lg" id="micBtn">🎙 Use my microphone</button>
+              <button class="audio-btn" id="micStop" hidden>■ Stop</button>
+              <button class="audio-btn" id="micReset" hidden>↺ Reset L<sub>eq</sub></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">iii.</span> Distance helps — but not the way you'd guess</h3>
+            <p>Sound bleeds away as it travels, yet <em>how fast</em> depends on the shape of the source. A single horn (a point source) sheds about <strong>6&nbsp;dB per doubling</strong> of distance — the <abbr class="glo" data-term="inverse-square law">inverse-square law</abbr>. A continuous highway (a line source) sheds only <strong>3&nbsp;dB</strong>, which is why the freeway follows you so far.</p>
+            <p class="muted-note">Move away from the source. Add a barrier. Watch where the level crosses the WHO road-traffic guideline.</p>
+            <div class="audio" data-audio><button class="audio-btn" data-act="truck">▶ Hear a truck pass</button><span class="audio-hint">🎧 3D spatial audio — use headphones</span></div>
+          </div>
+          <div class="decay-tool feature__viz">
+            <canvas data-viz="decay" aria-label="A top-down view of sound radiating from a source, attenuating with distance."></canvas>
+            <div class="decay-controls">
+              <div class="seg" role="group" aria-label="Source type">
+                <button type="button" data-source="line" class="is-active">Highway · line source</button>
+                <button type="button" data-source="point">Single horn · point source</button>
+              </div>
+              <label class="slider-row"><span>Distance from source</span><input type="range" id="distSlider" min="1" max="400" value="25" step="1" aria-label="Distance from source in metres" /><output id="distOut">25 m</output></label>
+              <label class="check"><input type="checkbox" id="barrierToggle" /> <span>Add a noise barrier (+8&nbsp;dB attenuation)</span></label>
+              <div class="decay-result"><div class="decay-result__db"><span id="decayDb">--</span><small>dB</small></div><div class="decay-result__cmp" id="decayCmp"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-3">
+          <article class="minicard"><h4><span class="idx">iv.</span> The street fights back</h4><p>In an urban canyon, sound ricochets off glass and concrete. A single reflecting façade can add <strong>3&nbsp;dB</strong>; a narrow street traps energy an open field would let escape.</p></article>
+          <article class="minicard"><h4><span class="idx">v.</span> The air bends the rules</h4><p>Wind and night-time temperature inversions refract sound back toward the ground — carrying a highway noticeably <strong>farther after dark</strong>, exactly when people are trying to sleep.</p></article>
+          <article class="minicard"><h4><span class="idx">vi.</span> The meter must be trusted</h4><p>Before any reading counts, the instrument is calibrated against a known <strong>94&nbsp;dB</strong> tone. Place it too close to a wall, too low, or in the wind, and the number quietly lies.</p></article>
+        </div>
+
+        <div class="charmed">
+          <div class="charmed__head"><p class="chapter__num">From theory to the street</p><h3 id="charmedTitle">Measured on the street.</h3><p class="standfirst" id="charmedBlurb"></p></div>
+          <div class="charmed__chart" id="charmedChart" aria-label="A chart comparing measured night-time noise at transit sites against the WHO guideline."></div>
+          <p class="charmed__legend"><span class="key key--site">Measured <abbr class="glo" data-term="Lnight">L<sub>night</sub></abbr></span><span class="key key--who">WHO night-noise guideline (45&nbsp;dB)</span><span class="charmed__disclaimer" id="charmedDisclaimer"></span></p>
+
+          <div class="charmed-map-wrap">
+            <div id="charmedMap" class="charmed-map" role="img" aria-label="Map of the author's co-located noise and air sensor sites across Howard County, Maryland (approximate locations), coloured by noise level."></div>
+            <div class="charmed-time">
+              <h4>A day at the sensors</h4>
+              <p class="muted-note">Scrub through 24 hours and watch each site pulse with the city's rhythm — quiet before dawn, roaring at rush hour.</p>
+              <label class="slider-row"><span>Hour of day</span><input type="range" id="mapHour" min="0" max="23" value="22" step="1" aria-label="Hour of day" /><output id="mapHourOut">22:00</output></label>
+              <p class="charmed__disclaimer" id="mapNote"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== INTERLUDE · INTO THE EAR ====================== -->
+    <section class="chapter chapter--ear" id="ear" data-chapter="·">
+      <div class="chapter__viz"><canvas data-viz="ear" aria-label="A cinematic zoom from the street into the cochlea's hair cells."></canvas></div>
+      <div class="chapter__content">
+        <div class="step step--intro"><p class="chapter__num">Interlude</p><h2>Follow the sound inside.</h2></div>
+        <div class="step"><p class="pull">From the street…</p></div>
+        <div class="step"><p class="pull">…down the ear canal…</p></div>
+        <div class="step"><p class="pull">…into the spiral of the cochlea…</p></div>
+        <div class="step"><p class="pull">…to fifteen thousand hair cells. Loud enough, and they shear — for good.</p></div>
+      </div>
+    </section>
+
+    <!-- ====================== 04 · THE BODY'S RESPONSE ====================== -->
+    <section class="chapter chapter--body" id="body" data-chapter="04">
+      <div class="chapter__viz"><canvas data-viz="pulse" aria-label="An animated heartbeat trace that spikes when a noise event occurs."></canvas></div>
+      <div class="chapter__content">
+        <div class="step step--intro"><p class="chapter__num">04 — The Body's Response</p><h2>Your body is still listening.</h2></div>
+        <aside class="thread" data-thread="body"></aside>
+
+        <div class="step step--full">
+          <div class="organ">
+            <h3>First, it spends your hearing.</h3>
+            <p id="hairCellsText"></p>
+            <p id="nihlText"></p>
+            <div class="audio" data-audio>
+              <button class="audio-btn audio-btn--warn" data-act="tinnitus">▶ Simulate tinnitus (~4 kHz)</button>
+              <span class="audio-hint">⚠ keep your volume low</span>
+            </div>
+            <div class="exposure">
+              <p class="exposure__title">NIOSH safe-exposure limits — every <strong>+3&nbsp;dB halves</strong> the safe time</p>
+              <ul class="exposure__list" id="exposureTable"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step"><p>But the damage that ends lives isn't in the ear at all. It's in everything the sound sets off <em>after</em> you've stopped consciously hearing it.</p></div>
+        <div class="step" id="cascadeStep"><ol class="cascade" id="cascadeList" aria-label="The physiological cascade triggered by noise"></ol></div>
+        <div class="step"><p class="pull">Each passing truck can trigger an <em>arousal</em> — a measurable spike in heart rate and blood pressure — without ever waking you. The memory fades by morning. The cardiovascular cost does not.</p></div>
+
+        <div class="step step--full">
+          <div class="sleep-tool">
+            <div class="sleep-tool__head"><h3>One night, two soundscapes</h3>
+              <div class="seg" role="group" aria-label="Night type"><button type="button" data-night="quiet" class="is-active">Quiet night</button><button type="button" data-night="noisy">City night</button></div>
+            </div>
+            <canvas data-viz="hypnogram" aria-label="A hypnogram comparing sleep stages across a quiet versus a noisy night."></canvas>
+            <p class="sleep-caption" id="sleepCaption"></p>
+          </div>
+        </div>
+
+        <div class="step step--stat">
+          <p class="bigstat"><span id="ihdStat">+8</span><small>%</small></p>
+          <p class="bigstat__label">higher risk of ischaemic heart disease for every <strong>10&nbsp;dB</strong> of road-traffic noise — independent of air pollution.</p>
+          <p class="cite">WHO systematic review (2018); Münzel et&nbsp;al. (2018)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 05 · DIFFERENTIAL VULNERABILITY ====================== -->
+    <section class="chapter chapter--vuln" id="vulnerability" data-chapter="05">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">05 — Differential Vulnerability</p>
+          <h2>The same street, unequal harm.</h2>
+          <p class="standfirst">Noise is not distributed evenly across a lifetime, and neither is the damage. Four bodies hear the same decibel — and pay four different prices.</p>
+        </div>
+        <aside class="thread" data-thread="vulnerability"></aside>
+        <div class="vuln-grid" id="vulnGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================== 06 · CUMULATIVE BURDEN ====================== -->
+    <section class="chapter chapter--cumulative" id="cumulative" data-chapter="06">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">06 — Cumulative Burden</p>
+          <h2>Noise never arrives alone.</h2>
+          <p class="standfirst">It compounds night after night, it clusters with every other environmental burden, and it follows the fault lines of who has power and who does not.</p>
+        </div>
+        <aside class="thread" data-thread="cumulative"></aside>
+
+        <div class="feature feature--reverse">
+          <div class="feature__text">
+            <h3><span class="idx">i.</span> There is no safe dose</h3>
+            <p id="doseNote"></p>
+            <p class="muted-note">Drag the exposure level. The curve is the WHO's own road-traffic exposure–response function — watch how many people are affected even at levels a city would call "normal."</p>
+          </div>
+          <div class="dose-tool feature__viz">
+            <canvas data-viz="dose" aria-label="A curve of the percentage of people highly annoyed versus road-traffic noise level."></canvas>
+            <div class="decay-controls">
+              <label class="slider-row"><span>Long-term road-traffic exposure (<abbr class="glo" data-term="Lden">L<sub>den</sub></abbr>)</span><input type="range" id="doseSlider" min="45" max="80" value="60" step="1" aria-label="Road-traffic Lden in decibels" /><output id="doseOut">60 dB</output></label>
+              <div class="decay-result"><div class="decay-result__db"><span id="doseHA">--</span><small>% highly annoyed</small></div><div class="decay-result__cmp" id="doseSrc"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stressors">
+          <div class="stressors__chart" id="stressorChart"></div>
+          <p class="stressors__note">Two archetypal neighborhoods, ranked across four co-occurring environmental burdens (normalized 0–100). The exposures travel together.</p>
+        </div>
+
+        <blockquote class="justice-quote"><p id="justiceText"></p><cite id="justiceSource"></cite></blockquote>
+
+        <div class="burden">
+          <div class="burden__headline">
+            <p class="bigstat"><span id="dalyMain">1</span><small>million+</small></p>
+            <p class="bigstat__label">healthy life-years (<abbr class="glo" data-term="DALY">DALYs</abbr>) lost <strong>every year</strong> in Western Europe to environmental noise — a quiet epidemic measured in stolen time.</p>
+          </div>
+          <div class="daly-dots-wrap">
+            <canvas data-viz="dots" class="daly-dots" aria-label="A field of dots, each representing roughly 2,000 healthy life-years lost."></canvas>
+            <p class="muted-note">Each dot ≈ 2,000 healthy life-years. The whole field ≈ 1,000,000 lost every year — in Western Europe alone.</p>
+          </div>
+          <div class="burden__breakdown" id="dalyBreakdown" aria-label="Breakdown of healthy life-years lost by cause."></div>
+          <p class="cite">WHO &amp; JRC, Burden of disease from environmental noise (2011)</p>
+        </div>
+
+        <!-- personal exposure estimator -->
+        <div class="yournight" id="yournight">
+          <div class="yournight__head"><p class="chapter__num">Now make it personal</p><h3>How loud is your night?</h3></div>
+          <div class="yournight__grid">
+            <div class="yournight__controls">
+              <label class="field"><span>Where do you sleep?</span><select id="ynStreet"></select></label>
+              <label class="slider-row"><span>Distance from the road</span><input type="range" id="ynDist" min="3" max="200" value="20" step="1" aria-label="Distance from the road in metres" /><output id="ynDistOut">20 m</output></label>
+              <div class="seg" role="group" aria-label="Bedroom window">
+                <button type="button" data-win="closed" class="is-active">Window closed</button>
+                <button type="button" data-win="open">Window open</button>
+              </div>
+              <p class="muted-note" id="ynNote"></p>
+              <div class="yournight__risk" id="ynRisk" aria-live="polite"></div>
+            </div>
+            <div class="yournight__result">
+              <canvas id="ynCard" width="660" height="380" aria-label="Your estimated night-time noise result card."></canvas>
+              <div class="yournight__actions">
+                <button class="audio-btn" id="ynDownload">⬇ Download result card</button>
+                <button class="audio-btn" id="ynShare" hidden>↗ Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 07 · THE PATH FORWARD ====================== -->
+    <section class="chapter chapter--forward" id="forward" data-chapter="07">
+      <div class="chapter__content chapter__content--wide">
+        <div class="step step--intro">
+          <p class="chapter__num">07 — The Path Forward</p>
+          <h2>Quiet is a design choice.</h2>
+          <p class="standfirst">Noise is one of the few major environmental hazards that is almost entirely human-made — which means it is almost entirely human-fixable. Acousticians attack it in the same order, every time: source, then path, then receiver.</p>
+        </div>
+
+        <!-- flagship: design a quieter block -->
+        <div class="blocksim">
+          <div class="blocksim__head">
+            <h3>Design a quieter block</h3>
+            <p>Raise a barrier, plant a tree buffer, move the home, change the source — and watch the noise reaching the house recompute in real time. The same source → path → receiver physics a city planner uses, made playable.</p>
+          </div>
+          <div class="blocksim__grid">
+            <canvas data-viz="block" id="blockCanvas" aria-label="A top-down noise heatmap you can modify by adding barriers and trees."></canvas>
+            <div class="blocksim__controls">
+              <div class="seg" role="group" aria-label="Source type">
+                <button type="button" data-bsrc="road" class="is-active">Road · line</button>
+                <button type="button" data-bsrc="point">Point source</button>
+              </div>
+              <label class="slider-row"><span>Source level</span><input type="range" id="bsLevel" min="60" max="95" value="80" step="1" aria-label="Source level in decibels" /><output id="bsLevelOut">80 dB</output></label>
+              <label class="check"><input type="checkbox" id="bsBarrier" /> <span>Add a noise barrier</span></label>
+              <label class="check"><input type="checkbox" id="bsTrees" /> <span>Add a tree buffer</span></label>
+              <div class="decay-result"><div class="decay-result__db"><span id="bsHome">--</span><small>dB at the home</small></div><div class="decay-result__cmp" id="bsCmp"></div></div>
+              <p class="muted-note"><strong>Click the map</strong> to move the home. Simplified model: line/point source with barrier insertion loss &amp; tree attenuation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="solutions" id="solutionsGrid"></div>
+        <aside class="thread" data-thread="forward"></aside>
+        <div class="closing">
+          <p class="closing__line">We built the noise. We can build the quiet.</p>
+          <p class="closing__sub">Every barrier, every electric bus, every protected night is a decibel returned to someone's body.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== ABOUT / SOURCES ====================== -->
+    <section class="about" id="about" data-chapter="·">
+      <div class="about__inner">
+        <div class="about__author">
+          <p class="chapter__num">About this work</p>
+          <h3 id="authorLine"></h3>
+          <p id="authorBio"></p>
+        </div>
+        <div class="about__guidelines">
+          <h4>WHO Environmental Noise Guidelines (2018)</h4>
+          <table class="who-table" id="whoTable"><thead><tr><th>Source</th><th><abbr class="glo" data-term="Lden">L<sub>den</sub></abbr></th><th><abbr class="glo" data-term="Lnight">L<sub>night</sub></abbr></th></tr></thead><tbody></tbody></table>
+          <p class="muted-note">Recommended limits above which adverse health effects rise meaningfully. Most dense urban corridors exceed every line in this table.</p>
+        </div>
+        <div class="about__sources">
+          <h4>Selected sources &amp; methods</h4>
+          <p class="muted-note">All figures are drawn from the peer-reviewed, WHO and ISO/IEC literature below. Journal sources link to their DOI.</p>
+          <ul class="ref-list" id="refList"></ul>
+          <details class="methods"><summary>Methods &amp; limitations</summary><ul class="methods__list" id="methodsList"></ul></details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built as an immersive science-communication piece. Original writing and visualizations; all data attributed above.</p>
+    <p class="site-footer__meta"><a href="#top">Back to top ↑</a></p>
+  </footer>
+
+  <!-- floating stop-sound control (shown only while audio plays) -->
+  <button class="audio-stop" id="audioStop" hidden aria-label="Stop all sound">■ Stop sound</button>
+
+  <div class="rm-note" id="rmNote" hidden>Animations are reduced per your system preference. All content remains fully available.</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/viz.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

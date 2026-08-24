@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Made Visible — Environmental Health by Chandra Prakash Choudhary</title>
+  <meta name="description" content="The invisible city — three immersive, data-driven science pieces on environmental noise, air pollution, and where they meet, by Chandra Prakash Choudhary." />
+  <meta name="theme-color" content="#06080B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Invisible City — noise, air & where they meet" />
+  <meta property="og:description" content="Three immersive, interactive, data-driven science pieces on the exposures reshaping urban health — with a real co-located sensor network and a 3-D street you can redesign." />
+  <meta property="og:image" content="og-hub.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og-hub.png" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='11' cy='16' r='5' fill='%23FF2E4D'/&gt;&lt;circle cx='21' cy='16' r='5' fill='%23E8A33D'/&gt;&lt;/svg&gt;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#06080B; --text:#EAEEF3; --dim:#9AA6B4; --muted:#5E6B7A;
+      --noise:#FF2E4D; --noise-glow:rgba(255,46,77,.5);
+      --air:#E8A33D; --air-glow:rgba(232,163,61,.45);
+      --both:#9B6BFF; --both-glow:rgba(155,107,255,.45);
+      --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    canvas{display:block}
+    ::selection{background:var(--air);color:#000}
+
+    .stage{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column}
+
+    /* top brand */
+    .brand{position:absolute;top:0;left:0;width:100%;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 2rem;pointer-events:none}
+    .brand__name{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+    .brand__tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+    /* center prompt */
+    .prompt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;text-align:center;pointer-events:none;width:min(90vw,760px)}
+    .prompt h1{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,1.4rem+3.4vw,4.4rem);line-height:1.04;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.7)}
+    .prompt h1 em{font-style:italic}
+    .prompt p{margin-top:1.1rem;color:var(--dim);font-size:clamp(.95rem,.9rem+.4vw,1.15rem);text-shadow:0 2px 20px rgba(0,0,0,.8)}
+    .prompt .cue{margin-top:1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+    /* the two doors */
+    .doors{flex:1;display:flex}
+    .door{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;transition:flex .8s var(--ease);outline:none}
+    .door canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+    .door__veil{position:absolute;inset:0;z-index:1;transition:background .6s var(--ease)}
+    .door--noise .door__veil{background:radial-gradient(120% 90% at 30% 60%,rgba(255,46,77,.16),transparent 60%),linear-gradient(to top,rgba(6,8,11,.92),rgba(6,8,11,.45) 55%,rgba(6,8,11,.7))}
+    .door--air .door__veil{background:radial-gradient(120% 90% at 70% 60%,rgba(232,163,61,.18),transparent 60%),linear-gradient(to top,rgba(6,8,11,.92),rgba(6,8,11,.4) 55%,rgba(6,8,11,.7))}
+    .door--both .door__kicker{color:var(--both)}
+    .door--both .door__veil{background:radial-gradient(120% 90% at 50% 60%,rgba(155,107,255,.18),transparent 60%),linear-gradient(to top,rgba(6,8,11,.92),rgba(6,8,11,.42) 55%,rgba(6,8,11,.7))}
+    .door__divider{position:absolute;top:0;left:0;width:1px;height:100%;background:linear-gradient(transparent,rgba(255,255,255,.14),transparent);z-index:3}
+
+    .door__inner{position:relative;z-index:2;padding:clamp(2rem,5vw,5rem);padding-bottom:clamp(3rem,7vh,6rem);width:100%}
+    .door__kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.7rem}
+    .door--noise .door__kicker{color:var(--noise)}
+    .door--air .door__kicker{color:var(--air)}
+    .door__title{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,2rem+6vw,7rem);line-height:.92;letter-spacing:-.02em}
+    .door__sub{margin-top:.6rem;color:var(--dim);font-size:clamp(1rem,.9rem+.5vw,1.3rem);max-width:24ch}
+    .door__enter{margin-top:1.4rem;display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);opacity:.8;transition:gap .3s var(--ease),opacity .3s var(--ease)}
+    .door__enter i{width:30px;height:1px;background:currentColor;position:relative;transition:width .3s var(--ease)}
+    .door__enter i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+
+    /* hover / focus emphasis (desktop) */
+    @media (hover:hover) and (min-width:760px){
+      .doors:hover .door{flex:.82}
+      .doors:hover .door:hover{flex:1.4}
+      .door:hover .door__veil,.door:focus-visible .door__veil{background:transparent}
+      .door--noise:hover .door__veil,.door--noise:focus-visible .door__veil{background:radial-gradient(120% 90% at 40% 55%,rgba(255,46,77,.22),transparent 62%),linear-gradient(to top,rgba(6,8,11,.8),rgba(6,8,11,.15) 60%,rgba(6,8,11,.5))}
+      .door--air:hover .door__veil,.door--air:focus-visible .door__veil{background:radial-gradient(120% 90% at 60% 55%,rgba(232,163,61,.24),transparent 62%),linear-gradient(to top,rgba(6,8,11,.8),rgba(6,8,11,.12) 60%,rgba(6,8,11,.5))}
+      .door--both:hover .door__veil,.door--both:focus-visible .door__veil{background:radial-gradient(120% 90% at 50% 55%,rgba(155,107,255,.26),transparent 62%),linear-gradient(to top,rgba(6,8,11,.8),rgba(6,8,11,.12) 60%,rgba(6,8,11,.5))}
+      .door:hover .door__enter,.door:focus-visible .door__enter{opacity:1;gap:.9rem}
+      .door:hover .door__enter i,.door:focus-visible .door__enter i{width:48px}
+      .doors:hover .prompt{opacity:0;transform:translate(-50%,-56%)}
+    }
+    .prompt{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+    .door--noise:hover~* .door--noise{}
+    .door:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+
+    footer{position:absolute;bottom:0;left:0;width:100%;z-index:5;text-align:center;padding:.9rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--muted);pointer-events:none}
+
+    /* mobile: stack */
+    @media (max-width:760px){
+      body{overflow:auto}
+      .stage{height:auto;min-height:100svh}
+      .doors{flex-direction:column}
+      .door{min-height:54svh}
+      .door__divider{width:100%;height:1px;top:0}
+      .prompt{position:static;transform:none;padding:7rem 1.5rem 2.5rem;width:auto}
+      .prompt{order:-1}
+      .brand{position:static;padding:1.2rem 1.5rem .2rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+    }
+
+    /* 60-second guided tour */
+    .tour-btn{pointer-events:auto;margin-top:1.6rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.7rem 1.3rem;cursor:pointer;transition:all .25s var(--ease)}
+    .tour-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+    .tour{position:fixed;inset:0;z-index:50;background:rgba(4,5,8,.93);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+    .tour.is-open{opacity:1;visibility:visible}
+    .tour__card{width:min(92vw,640px);text-align:center;padding:2rem}
+    .tour__bar{display:flex;gap:.4rem;justify-content:center;margin-bottom:2.2rem}
+    .tour__bar i{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden;position:relative}
+    .tour__bar i.done{background:rgba(255,255,255,.5)}
+    .tour__bar i.now::after{content:"";position:absolute;inset:0;background:var(--both);transform-origin:left;animation:fill 10s linear forwards}
+    @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .tour__kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:1rem}
+    .tour__title{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,1.4rem+3vw,3.4rem);line-height:1.06;letter-spacing:-.02em;margin-bottom:1.1rem}
+    .tour__title em{font-style:italic}
+    .tour__body{color:var(--dim);font-size:clamp(1rem,.95rem+.4vw,1.2rem);max-width:46ch;margin:0 auto 1.8rem;line-height:1.6}
+    .tour__open{display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--text);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.6rem 1.2rem;transition:all .25s var(--ease)}
+    .tour__open:hover{background:rgba(255,255,255,.1)}
+    .tour__nav{margin-top:2.2rem;display:flex;align-items:center;justify-content:center;gap:1.4rem;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+    .tour__nav button{font-family:var(--mono);font-size:.72rem;color:var(--dim);background:none;border:none;cursor:pointer;letter-spacing:.08em}
+    .tour__nav button:hover{color:var(--text)}
+    .tour__close{position:absolute;top:1.4rem;right:1.6rem;font-family:var(--mono);font-size:.8rem;color:var(--muted);background:none;border:none;cursor:pointer;letter-spacing:.1em}
+    .tour__close:hover{color:var(--text)}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand">
+      <span class="brand__name">Chandra&nbsp;Prakash&nbsp;Choudhary</span>
+      <span class="brand__tag">Environmental health · made&nbsp;visible</span>
+    </div>
+
+    <div class="prompt" aria-hidden="true">
+      <h1>The invisible city.<br><em>Three ways in.</em></h1>
+      <p>The noise you've stopped hearing, the air you can't see — and the place they collide. Each is quietly reshaping your health. Choose a way in.</p>
+      <button class="tour-btn" id="tourBtn" type="button">▶ Take the 60-second tour</button>
+      <div class="cue">or pick a door</div>
+    </div>
+
+    <main class="doors">
+      <a class="door door--noise" href="noise.html" aria-label="Enter the Noise project — the hidden health cost of environmental noise">
+        <canvas id="cvNoise" aria-hidden="true"></canvas>
+        <div class="door__veil"></div>
+        <div class="door__inner">
+          <p class="door__kicker">Project 01</p>
+          <h2 class="door__title">Noise</h2>
+          <p class="door__sub">The sound you've stopped hearing — and the body that never stops listening.</p>
+          <span class="door__enter">Enter <i></i></span>
+        </div>
+      </a>
+
+      <a class="door door--air" href="air/index.html" aria-label="Enter the Air project — air pollution and human health">
+        <div class="door__divider"></div>
+        <canvas id="cvAir" aria-hidden="true"></canvas>
+        <div class="door__veil"></div>
+        <div class="door__inner">
+          <p class="door__kicker">Project 02</p>
+          <h2 class="door__title">Air</h2>
+          <p class="door__sub">The pollution you breathe without seeing — slow violence, made visible.</p>
+          <span class="door__enter">Enter <i></i></span>
+        </div>
+      </a>
+
+      <a class="door door--both" href="combined/index.html" aria-label="Enter the Together project — the combined effects of noise and air pollution on health">
+        <div class="door__divider"></div>
+        <canvas id="cvBoth" aria-hidden="true"></canvas>
+        <div class="door__veil"></div>
+        <div class="door__inner">
+          <p class="door__kicker">Project 03</p>
+          <h2 class="door__title">Together</h2>
+          <p class="door__sub">Where noise and air collide — same street, same body, doubled harm.</p>
+          <span class="door__enter">Enter <i></i></span>
+        </div>
+      </a>
+    </main>
+
+    <footer>Johns Hopkins Bloomberg School of Public Health · JHU Whiting School of Engineering · Advised by Dr. Ana M. Rule</footer>
+  </div>
+
+  <!-- 60-second guided tour -->
+  <div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="60-second guided tour">
+    <button class="tour__close" id="tourClose" aria-label="Close tour">Close ✕</button>
+    <div class="tour__card">
+      <div class="tour__bar" id="tourBar" aria-hidden="true"></div>
+      <p class="tour__kicker" id="tourKicker"></p>
+      <h2 class="tour__title" id="tourTitle"></h2>
+      <p class="tour__body" id="tourBody"></p>
+      <a class="tour__open" id="tourOpen" href="#">Open this →</a>
+      <div class="tour__nav">
+        <button id="tourPrev" type="button">← back</button>
+        <span id="tourCount"></span>
+        <button id="tourNext" type="button">next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function setup(canvas, draw) {
+        var ctx = canvas.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0, f = 0, raf;
+        function size() { var r = canvas.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height); canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        size(); window.addEventListener("resize", size);
+        if (reduced) { draw(ctx, w, h, 0); return; }
+        (function loop() { raf = requestAnimationFrame(loop); f++; draw(ctx, w, h, f); })();
+      }
+      // NOISE — flowing red waveform
+      var nCanvas = document.getElementById("cvNoise");
+      setup(nCanvas, function (ctx, w, h, f) {
+        ctx.clearRect(0, 0, w, h);
+        for (var L = 0; L < 3; L++) {
+          ctx.beginPath();
+          for (var x = 0; x <= w; x += 5) {
+            var p = x / w, env = Math.sin(p * Math.PI);
+            var y = h * 0.5 + env * h * 0.16 * (0.7 * Math.sin(p * 12 + f * 0.02 + L * 1.5) + 0.3 * Math.sin(p * 26 - f * 0.03));
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = L === 0 ? "rgba(255,46,77,.85)" : "rgba(255,90,120," + (0.4 - L * 0.12) + ")";
+          ctx.lineWidth = L === 0 ? 2.2 : 1.3; ctx.shadowColor = "rgba(255,46,77,.6)"; ctx.shadowBlur = 14; ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+      });
+      // AIR — drifting particulate haze
+      var aCanvas = document.getElementById("cvAir");
+      var motes = [];
+      setup(aCanvas, function (ctx, w, h, f) {
+        if (motes.length === 0) { for (var i = 0; i < 90; i++) motes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: -(Math.random() * 0.25 + 0.05), a: Math.random() * 0.5 + 0.15 }); }
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < motes.length; i++) {
+          var m = motes[i]; m.x += m.vx + Math.sin((m.y + f) * 0.01) * 0.2; m.y += m.vy;
+          if (m.y < -4) { m.y = h + 4; m.x = Math.random() * w; } if (m.x < -4) m.x = w + 4; if (m.x > w + 4) m.x = -4;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.2832);
+          ctx.fillStyle = "rgba(232,163,61," + m.a + ")"; ctx.fill();
+        }
+      });
+      // ----- 60-second guided tour -----
+      (function tour() {
+        var steps = [
+          { c: "The premise", col: "#9B6BFF", t: "Two invisible exposures, one body.", b: "Traffic noise and air pollution come from the same streets and arrive at the same hearts and lungs. Most science-communication shows one. This shows all three — and what they share.", href: "#", label: "Start" },
+          { c: "Project 01 · Noise", col: "#FF2E4D", t: "The body never stops <em>listening</em>.", b: "Even the noise you've tuned out keeps your stress system switched on. Zoom from the street into a single hair cell, and watch a quiet night turn into cardiovascular risk.", href: "noise.html", label: "Open the Noise site" },
+          { c: "Project 02 · Air", col: "#E8A33D", t: "You breathe the <em>gradient</em>, not the average.", b: "Pollutants fall off from a road at different rates, so the official monitor reads a city almost no one lives in. Walk out from the curb and watch the “breathed city” diverge from the “measured” one.", href: "air/index.html#breathed", label: "Open the Breathed City" },
+          { c: "Project 03 · Together", col: "#9B6BFF", t: "The same average, a <em>different</em> fate.", b: "Because both peak with traffic and noise bleeds into the night, the body's recovery window collapses. Two streets with identical 24-hour averages can age two bodies very differently.", href: "combined/index.html#recovery", label: "Open the Recovery Window" },
+          { c: "Real data", col: "#46E0B0", t: "On the ground — and about <em>you</em>.", b: "A real co-located noise + air sensor network, live ambient air, and a tool that reads your own address: your local air, your nearest road, your recovery window.", href: "combined/index.html#ground", label: "Open the live map" },
+          { c: "Now you fix it", col: "#9B6BFF", t: "Redesign the street in <em>3-D</em>.", b: "Electrify the traffic, slow it, raise a barrier, plant trees — and watch and hear the noise and the air at a home fall together. The convergence, in your hands.", href: "combined/index.html#street", label: "Open the 3-D street" }
+        ];
+        var tour = document.getElementById("tour"), i = 0, timer = null;
+        var $ = function (id) { return document.getElementById(id); };
+        function bar() { var h = ""; for (var k = 0; k < steps.length; k++) h += '<i class="' + (k < i ? "done" : k === i ? "now" : "") + '"></i>'; $("tourBar").innerHTML = h; }
+        function render() {
+          var s = steps[i];
+          $("tourKicker").textContent = s.c; $("tourKicker").style.color = s.col;
+          $("tourTitle").innerHTML = s.t; $("tourBody").innerHTML = s.b;
+          var open = $("tourOpen"); open.textContent = s.label + " →"; open.href = s.href; open.style.display = s.href === "#" ? "none" : "inline-block";
+          open.style.borderColor = s.col; open.style.color = s.col;
+          $("tourCount").textContent = (i + 1) + " / " + steps.length;
+          $("tourPrev").style.visibility = i === 0 ? "hidden" : "visible";
+          $("tourNext").textContent = i === steps.length - 1 ? "pick a door →" : "next →";
+          bar();
+          clearTimeout(timer);
+          if (!reduced) timer = setTimeout(next, 10000);
+        }
+        function open() { tour.classList.add("is-open"); i = 0; render(); }
+        function close() { tour.classList.remove("is-open"); clearTimeout(timer); }
+        function next() { if (i < steps.length - 1) { i++; render(); } else { close(); } }
+        function prev() { if (i > 0) { i--; render(); } }
+        $("tourBtn").addEventListener("click", open);
+        $("tourClose").addEventListener("click", close);
+        $("tourNext").addEventListener("click", next);
+        $("tourPrev").addEventListener("click", prev);
+        tour.addEventListener("click", function (e) { if (e.target === tour) close(); });
+        document.addEventListener("keydown", function (e) { if (!tour.classList.contains("is-open")) return; if (e.key === "Escape") close(); else if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft") prev(); });
+      })();
+
+      // TOGETHER — a red wave and amber motes converge into a violet core
+      var tCanvas = document.getElementById("cvBoth");
+      var tMotes = [];
+      setup(tCanvas, function (ctx, w, h, f) {
+        ctx.clearRect(0, 0, w, h); var cx = w / 2, cy = h * 0.5;
+        ctx.beginPath();
+        for (var x = 0; x <= cx; x += 5) { var p = x / cx, e = Math.sin(p * Math.PI * 0.5); var y = cy + Math.sin(p * 12 + f * 0.05) * h * 0.12 * e; x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+        ctx.strokeStyle = "rgba(255,46,77,.7)"; ctx.lineWidth = 1.8; ctx.shadowColor = "rgba(255,46,77,.5)"; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
+        if (tMotes.length === 0) { for (var i = 0; i < 40; i++) tMotes.push({ x: cx + Math.random() * (w - cx), y: Math.random() * h, r: Math.random() * 1.8 + 0.5, a: Math.random() * 0.4 + 0.15 }); }
+        for (var i = 0; i < tMotes.length; i++) { var m = tMotes[i]; m.x -= 0.4 + (m.x - cx) / w * 0.5; m.y += Math.sin((m.x + f) * 0.01) * 0.2; if (m.x < cx - 10) { m.x = cx + Math.random() * (w - cx); m.y = Math.random() * h; } ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.2832); ctx.fillStyle = "rgba(232,163,61," + m.a + ")"; ctx.fill(); }
+        var pulse = 0.5 + 0.5 * Math.sin(f * 0.08), cr = 10 + pulse * 4;
+        var g = ctx.createRadialGradient(cx, cy, 1, cx, cy, cr * 2.2); g.addColorStop(0, "rgba(155,107,255,.9)"); g.addColorStop(1, "rgba(155,107,255,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, cr * 2.2, 0, 6.2832); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 6.2832); ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(155,107,255,.8)"; ctx.shadowBlur = 18; ctx.fill(); ctx.shadowBlur = 0;
+      });
+    })();
+  </script>
+</body>
+</html>
